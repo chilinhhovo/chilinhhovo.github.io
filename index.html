@@ -18,9 +18,8 @@
       h1 { margin: 0 0 1rem; font-size: clamp(3.5rem, 9vw, 5rem); font-weight: 800; letter-spacing: -.04em; line-height: .95; }
       .intro { margin: 0; font-size: 1.2rem; line-height: 1.4; }
       .project-section + .project-section { margin-top: 5rem; }
-      .section-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 340px); gap: 2rem; align-items: end; border-bottom: 1px solid var(--text); margin: 0 0 2.5rem; padding: 0 0 .8rem; }
+      .section-heading { border-bottom: 1px solid var(--text); margin: 0 0 2.5rem; padding: 0 0 .8rem; }
       .section-heading h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.35rem); font-weight: 600; letter-spacing: -.03em; }
-      .section-heading p { margin: 0; color: var(--muted); font-size: .9rem; }
       .portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem; }
       .project-card { min-width: 0; }
       .project-image-container { aspect-ratio: 1.4 / 1; margin-bottom: 1.2rem; overflow: hidden; background: #eee; }
@@ -33,7 +32,7 @@
       .project-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
       footer { margin-top: 5rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .95rem; }
       @media (max-width: 900px) { .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; } }
-      @media (max-width: 600px) { main { padding-top: 3rem; } .page-header { margin-bottom: 3.5rem; } .section-heading { grid-template-columns: 1fr; gap: .5rem; } .portfolio-grid { grid-template-columns: 1fr; gap: 2rem; } .project-section + .project-section { margin-top: 3.5rem; } }
+      @media (max-width: 600px) { main { padding-top: 3rem; } .page-header { margin-bottom: 3.5rem; } .portfolio-grid { grid-template-columns: 1fr; gap: 2rem; } .project-section + .project-section { margin-top: 3.5rem; } }
     </style>
   </head>
   <body>
@@ -46,7 +45,6 @@
       <section class="project-section" aria-labelledby="professional-projects">
         <div class="section-heading">
           <h2 id="professional-projects">Professional Projects</h2>
-          <p>Project &nbsp; Organisation</p>
         </div>
         <div class="portfolio-grid">
           <article class="project-card"><a class="project-link" href="https://www.straitstimes.com/multimedia/graphics/2026/03/blind-boxes/index.html" target="_blank" rel="noopener noreferrer"><div class="project-image-container"><img class="project-image" src="images/blind-boxes.jpg" alt="The thrill lasts seconds, the trash lasts forever"></div><h3 class="project-title">The thrill lasts seconds, the trash lasts forever (Labubu)</h3><p class="project-meta">The Straits Times</p></a></article>
@@ -61,7 +59,6 @@
       <section class="project-section" aria-labelledby="research-projects">
         <div class="section-heading">
           <h2 id="research-projects">Research &amp; Personal Projects</h2>
-          <p>Project &nbsp; Focus</p>
         </div>
         <div class="portfolio-grid">
           <article class="project-card"><a class="project-link" href="https://chilinhhovo.github.io/AI-companionship/"><div class="project-image-container"><img class="project-image" src="images/companion.png" alt="Loneliness and Liability"></div><h3 class="project-title">Loneliness and Liability</h3><p class="project-meta">Human–AI interaction</p></a></article>
