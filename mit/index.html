@@ -3,89 +3,67 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <base href="../">
     <meta name="description" content="Research and creative practice portfolio of Chi Vo.">
-    <link rel="icon" type="image/png" href="images/website-logo.png">
+    <link rel="icon" type="image/png" href="../website-logo.png?v=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
     <title>Chi Vo — Portfolio for MAS MiT</title>
     <style>
-      :root { --ink:#151515; --muted:#667579; --hairline:#cfd6d5; --paper:#fbfbf9; --accent:#004f52; }
+      :root { --ink:#1a1a1a; --muted:#888; --grey:#899; --hairline:#e8e8e8; --accent:#0000ff; --hover:#39FF14; }
       * { box-sizing:border-box; }
       html { scroll-behavior:smooth; }
-      body { margin:0; background:var(--paper); color:var(--ink); font-family:"Inter Tight",Arial,sans-serif; }
-      a { color:inherit; }
-      a:focus-visible { outline:3px solid #e0a600; outline-offset:4px; }
-      .shell { width:min(1360px,calc(100% - 3rem)); margin:auto; }
-      .site-header { display:flex; justify-content:space-between; gap:2rem; align-items:baseline; padding:1.25rem 0; border-bottom:1px solid var(--hairline); font-size:.95rem; }
-      .wordmark { font-weight:700; text-decoration:none; letter-spacing:-.02em; }
-      .site-nav { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:1.25rem; }
-      .site-nav a { color:var(--muted); text-decoration:none; }
-      .site-nav a:hover { color:var(--accent); }
-      .hero { max-width:960px; padding:8.5rem 0 7rem; }
-      .eyebrow, .kicker { margin:0 0 1rem; color:var(--accent); font-size:.78rem; font-weight:700; letter-spacing:.11em; text-transform:uppercase; }
-      h1 { max-width:860px; margin:0; font-size:clamp(3.4rem,8vw,7.25rem); font-weight:800; letter-spacing:-.075em; line-height:.88; }
-      .lede { max-width:740px; margin:2.5rem 0 0; font-family:"Libre Baskerville",Georgia,serif; font-size:clamp(1.2rem,2vw,1.7rem); line-height:1.6; }
-      .bio { display:grid; grid-template-columns:1.3fr 1fr; gap:2rem; max-width:900px; margin:3.5rem 0 0; color:var(--muted); font-size:1rem; line-height:1.45; }
-      .bio p { margin:0; }
-      .bio a { color:var(--accent); text-underline-offset:.18em; }
+      body { margin:0; padding:0 1rem; background:#fff; color:var(--ink); font-family:"Inter Tight",sans-serif; }
+      a { color:var(--accent); text-decoration:none; transition:color .3s ease; }
+      a:hover { color:var(--hover); }
+      a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+      .shell { max-width:1200px; margin:0 auto; }
+      .site-header { max-width:600px; margin:0; padding:1.5rem 0 0; display:flex; flex-direction:column; gap:.4rem; font-size:1rem; }
+      .wordmark { display:none; }
+      .site-nav { display:flex; flex-wrap:wrap; gap:.4rem 1rem; color:var(--muted); }
+      .hero { max-width:600px; margin:3.5rem 0 3rem; }
+      .eyebrow, .kicker { margin:0 0 .5rem; color:var(--grey); font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; }
+      h1 { margin:1rem 0 1.2rem; font-size:5rem; font-weight:800; letter-spacing:-.01em; line-height:1.05; }
+      .lede { margin:.5rem 0; font-size:1.2rem; line-height:1.5; }
+      .bio { margin-top:1rem; color:var(--grey); font-size:.9rem; line-height:1.6; }
+      .bio p { margin:0; padding:.5rem 0; border-bottom:1px solid var(--hairline); }
+      .bio p:last-child { border-bottom:none; }
       section { scroll-margin-top:2rem; }
-      .section-head { display:grid; grid-template-columns:1fr 2fr; gap:2rem; padding:1.1rem 0 2.3rem; border-top:2px solid var(--ink); }
-      .section-head h2 { margin:0; font-size:clamp(2rem,4vw,3.45rem); font-weight:700; letter-spacing:-.055em; line-height:.95; }
-      .section-head p { max-width:570px; margin:.2rem 0 0; color:var(--muted); font-family:"Libre Baskerville",Georgia,serif; font-size:1rem; line-height:1.6; }
-      .featured-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5.5rem 2.2rem; padding-bottom:8rem; }
-      .feature { display:grid; align-content:start; }
-      .feature-image { aspect-ratio:1.32/1; overflow:hidden; background:#e9ecea; }
-      .feature-image img { width:100%; height:100%; display:block; object-fit:cover; transition:transform .35s ease; }
-      .feature:hover .feature-image img { transform:scale(1.02); }
-      .project-type { margin:1.25rem 0 .55rem; color:var(--accent); font-size:.78rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
-      h3 { margin:0; font-size:clamp(1.6rem,3vw,2.45rem); letter-spacing:-.05em; line-height:1.02; }
-      .project-meta { margin:.8rem 0 0; color:var(--muted); font-size:.95rem; }
-      .project-copy { max-width:630px; margin:1.15rem 0 0; font-family:"Libre Baskerville",Georgia,serif; font-size:.98rem; line-height:1.65; }
-      .project-copy p { margin:0 0 .9rem; }
-      .project-links { display:flex; flex-wrap:wrap; gap:.55rem 1.25rem; margin-top:1.25rem; font-size:.95rem; font-weight:700; }
-      .project-links a { color:var(--accent); text-decoration:none; border-bottom:1px solid currentColor; }
-      .project-links a:hover { color:var(--ink); }
-      .research-panel { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr); gap:3rem; margin:0 0 8rem; padding:2rem 0; border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); }
-      .research-panel h3 { font-size:clamp(2rem,4vw,3.4rem); }
-      .research-panel p { font-family:"Libre Baskerville",Georgia,serif; line-height:1.7; }
-      .research-status { align-self:start; padding:1.25rem; background:#e5eeee; color:#234044; }
-      .research-status h4 { margin:0 0 .55rem; font-size:1rem; }
-      .research-status p { margin:0; font-family:"Inter Tight",Arial,sans-serif; font-size:.95rem; line-height:1.45; }
-      .selected-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3.25rem 1.8rem; padding-bottom:8rem; }
-      .selected-image { aspect-ratio:1.35/1; overflow:hidden; background:#e9ecea; }
-      .selected-image img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .3s ease; }
-      .selected:hover .selected-image img { transform:scale(1.025); }
-      .selected h3 { margin-top:1.05rem; font-size:1.35rem; }
-      .selected .project-copy { font-size:.88rem; line-height:1.55; }
-      .unlinked { display:block; }
-      .archive-note { padding:2rem 0 7rem; border-top:1px solid var(--hairline); color:var(--muted); font-family:"Libre Baskerville",Georgia,serif; line-height:1.65; }
-      .archive-note a { color:var(--accent); }
-      footer { display:flex; justify-content:space-between; gap:1rem; padding:1.2rem 0 2rem; border-top:2px solid var(--ink); color:var(--muted); font-size:.9rem; }
-      @media (max-width:760px) {
-        .shell { width:min(100% - 2rem,1360px); }
-        .site-header { align-items:flex-start; flex-direction:column; gap:.65rem; }
-        .site-nav { justify-content:flex-start; }
-        .hero { padding:5.5rem 0 4.5rem; }
-        .bio, .section-head, .research-panel { grid-template-columns:1fr; gap:1.25rem; }
-        .featured-grid, .selected-grid { grid-template-columns:1fr; gap:3.5rem; padding-bottom:5rem; }
-        .section-head { padding-bottom:1.7rem; }
-        footer { flex-direction:column; }
+      .section-head { max-width:600px; margin:0 0 2.5rem; padding-top:1.5rem; border-top:1px solid var(--hairline); }
+      .section-head h2 { margin:0 0 .5rem; font-size:2rem; font-weight:600; }
+      .section-head p { margin:0; color:var(--grey); font-size:.95rem; line-height:1.5; }
+      .featured-grid, .selected-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3.5rem; justify-items:start; margin:0 0 4rem; }
+      .feature, .selected { width:100%; max-width:340px; display:flex; flex-direction:column; }
+      .feature-image, .selected-image { display:block; width:100%; aspect-ratio:1.4/1; overflow:hidden; background:#eee; margin-bottom:1.2rem; }
+      .feature-image img, .selected-image img { width:100%; height:100%; display:block; object-fit:cover; }
+      .project-type { order:3; margin:.5rem 0 0; color:var(--grey); font-size:.85rem; }
+      h3 { margin:0 0 .3rem; font-size:1.1rem; font-weight:700; line-height:1.3; }
+      .project-meta { margin:0 0 .5rem; color:var(--muted); font-size:.75rem; }
+      .project-copy { margin:0 0 .5rem; font-size:.98rem; line-height:1.5; }
+      .project-copy p { margin:0 0 .6rem; }
+      .project-links { order:4; display:flex; flex-wrap:wrap; gap:.3rem 1.2rem; margin-top:.4rem; font-size:.98rem; }
+      .unlinked { color:var(--muted); }
+      .archive-note { max-width:600px; margin:0; padding:1.5rem 0; border-top:1px solid var(--hairline); color:var(--grey); font-size:.95rem; line-height:1.6; }
+      footer { text-align:center; color:var(--muted); font-size:.95rem; margin-top:4rem; padding-bottom:2rem; }
+      footer span + span::before { content:" · "; }
+      @media (max-width:1100px) { .featured-grid, .selected-grid { grid-template-columns:1fr 1fr; gap:2.5rem; } }
+      @media (max-width:700px) {
+        h1 { font-size:3.5rem; }
+        .featured-grid, .selected-grid { grid-template-columns:1fr; gap:2rem 0; }
+        .feature, .selected { max-width:100%; }
       }
     </style>
   </head>
   <body>
     <div class="shell">
       <header class="site-header">
-        <a class="wordmark" href="mit/">Chi Vo</a>
+        <a class="wordmark" href="./">Chi Vo</a>
         <nav class="site-nav" aria-label="Primary">
-          <a href="mit/#featured">Featured work</a>
-          <a href="mit/#research">Current research</a>
-          <a href="mit/#selected">Selected work</a>
-          <a href="cv.html">CV</a>
+          <a href="#featured">Featured work</a>
+          <a href="#selected">Selected work</a>
+          <a href="../cv.html">CV</a>
           <a href="mailto:cv2604@columbia.edu">Email</a>
-          <a href="./">Full portfolio</a>
+          <a href="../index.html">Full portfolio</a>
         </nav>
       </header>
 
@@ -93,10 +71,11 @@
         <header class="hero">
           <p class="eyebrow">Portfolio for MAS MiT</p>
           <h1>Chi Vo</h1>
-          <p class="lede">I work across computational research, interactive systems and visual design to investigate how people experience, interpret and interact with technology.</p>
+          <p class="lede">I use code, design and reporting to find the gap between what systems measure and what people experience. Now I study what AI does to the people who use it.</p>
           <div class="bio">
             <p>Currently at <strong>The Economist</strong>, London.</p>
             <p>MS in Data Journalism, Columbia University.</p>
+            <p>BDes in Graphic Design, University of Dundee.</p>
           </div>
         </header>
 
@@ -107,7 +86,7 @@
           </div>
           <div class="featured-grid">
             <article class="feature">
-              <a class="feature-image" href="https://chilinhhovo.github.io/AI-companionship/"><img src="images/companion.png" alt="Visualisation from Loneliness and Liability" loading="eager"></a>
+              <a class="feature-image" href="https://chilinhhovo.github.io/AI-companionship/"><img src="../images/companion.png" alt="Visualisation from Loneliness and Liability" loading="eager"></a>
               <p class="project-type">Independent research · Human–AI interaction</p>
               <h3>Loneliness and Liability</h3>
               <p class="project-meta">AI safety and emotional bonds with technology</p>
@@ -116,7 +95,7 @@
             </article>
 
             <article class="feature">
-              <a class="feature-image" href="https://www.straitstimes.com/multimedia/graphics/2026/03/blind-boxes/index.html" target="_blank" rel="noopener noreferrer"><img src="images/blind-boxes.jpg" alt="Blind-box packaging and figures in the Labubu project" loading="eager"></a>
+              <a class="feature-image" href="https://www.straitstimes.com/multimedia/graphics/2026/03/blind-boxes/index.html" target="_blank" rel="noopener noreferrer"><img src="../images/blind-boxes.jpg" alt="Blind-box packaging and figures in the Labubu project" loading="eager"></a>
               <p class="project-type">The Straits Times · Interactive systems</p>
               <h3>The thrill lasts seconds, the trash lasts forever (Labubu)</h3>
               <p class="project-meta">Probability modelling and consumer behaviour</p>
@@ -125,7 +104,7 @@
             </article>
 
             <article class="feature">
-              <a class="feature-image" href="https://chilinhhovo.github.io/third-wave-coffee/"><img src="images/all_color_squares.jpg" alt="Colour study from Brewed, Branded, and Beige" loading="lazy"></a>
+              <a class="feature-image" href="https://chilinhhovo.github.io/third-wave-coffee/"><img src="../images/all_color_squares.jpg" alt="Colour study from Brewed, Branded, and Beige" loading="lazy"></a>
               <p class="project-type">Independent research · Computational aesthetics</p>
               <h3>Brewed, Branded, and Beige</h3>
               <p class="project-meta">Computer vision, cultural research and urban aesthetics</p>
@@ -134,7 +113,7 @@
             </article>
 
             <article class="feature">
-              <a class="feature-image" href="https://chilinhhovo.github.io/cartoon/"><img src="images/cartoon.png" alt="Cartoon illustration from Recipe for a Good Joke" loading="lazy"></a>
+              <a class="feature-image" href="https://chilinhhovo.github.io/cartoon/"><img src="../images/cartoon.png" alt="Cartoon illustration from Recipe for a Good Joke" loading="lazy"></a>
               <p class="project-type">Independent research · Computational creativity</p>
               <h3>Recipe for a Good Joke</h3>
               <p class="project-meta">Human and artificial creativity, NLP and computational analysis</p>
@@ -143,7 +122,7 @@
             </article>
 
             <article class="feature">
-              <a class="feature-image" href="https://www.straitstimes.com/multimedia/graphics/2026/07/singapore-bus-waits/index.html?shell" target="_blank" rel="noopener noreferrer"><img src="images/bus-story.webp" alt="Illustration from the Singapore bus waits project" loading="lazy"></a>
+              <a class="feature-image" href="https://www.straitstimes.com/multimedia/graphics/2026/07/singapore-bus-waits/index.html?shell" target="_blank" rel="noopener noreferrer"><img src="../images/bus-story.webp" alt="Illustration from the Singapore bus waits project" loading="lazy"></a>
               <p class="project-type">The Straits Times · Visual storytelling</p>
               <h3>Is your bus really late, or does it just feel like it?</h3>
               <p class="project-meta">Human perception and emotional experience</p>
@@ -152,7 +131,7 @@
             </article>
 
             <article class="feature">
-              <a class="feature-image" href="https://chilinhhovo.github.io/hidden-shift-in-home-loans/"><img src="images/mapping.png" alt="Map from The Hidden Shift in Black Home Loans" loading="lazy"></a>
+              <a class="feature-image" href="https://chilinhhovo.github.io/hidden-shift-in-home-loans/"><img src="../images/mapping.png" alt="Map from The Hidden Shift in Black Home Loans" loading="lazy"></a>
               <p class="project-type">Independent research · Computational social research</p>
               <h3>The Hidden Shift in Black Home Loans</h3>
               <p class="project-meta">Institutional accountability and mortgage data</p>
@@ -162,43 +141,23 @@
           </div>
         </section>
 
-        <section id="research" aria-labelledby="research-title">
-          <div class="section-head">
-            <h2 id="research-title">Current research</h2>
-            <p>Work in progress is described as work in progress: questions and planned experiments are kept separate from completed research.</p>
-          </div>
-          <article class="research-panel">
-            <div>
-              <p class="kicker">Independent investigation · ongoing</p>
-              <h3>Artificial Affection</h3>
-              <p>An ongoing investigation into consumer companion robots: their technological capabilities, physical characteristics and emotional appeal. Current work is organising examples and questions around how embodied systems invite care, attachment and interpretation.</p>
-              <p>A proposed next phase will compare products and interaction patterns. No experimental findings are presented here while that work is still in development.</p>
-            </div>
-            <aside class="research-status" aria-label="Research status">
-              <h4>Research status</h4>
-              <p>Scoping and comparative research in progress. Experimental work is proposed, not completed.</p>
-            </aside>
-          </article>
-        </section>
-
         <section id="selected" aria-labelledby="selected-title">
           <div class="section-head">
             <h2 id="selected-title">Additional selected work</h2>
             <p>Research, editorial and design systems work that broadens the practice beyond a single medium.</p>
           </div>
           <div class="selected-grid">
-            <article class="selected"><a class="selected-image" href="https://www.economist.com/interactive/graphic-detail/2026/09/13/in-search-of-the-least-wrong-map" target="_blank" rel="noopener noreferrer"><img src="images/in-search-of-the-least-wrong-map.jpg" alt="Map projection graphic" loading="lazy"></a><p class="project-type">The Economist · Cartography</p><h3>In search of the least wrong map</h3><p class="project-copy">An interactive visual explanation of competing map projections and the UN’s search for a fairer way to trace borders.</p><div class="project-links"><a href="https://www.economist.com/interactive/graphic-detail/2026/09/13/in-search-of-the-least-wrong-map" target="_blank" rel="noopener noreferrer">Read project</a></div></article>
-            <article class="selected"><a class="selected-image" href="https://www.economist.com/interactive/2026/us-midterms/results/summary/" target="_blank" rel="noopener noreferrer"><img src="images/mid-terms.jpg" alt="US Capitol image from US midterms 2026" loading="lazy"></a><p class="project-type">The Economist · Election data</p><h3>US midterms 2026</h3><p class="project-copy">Live results, seat counts and analysis for the 2026 US midterms.</p><div class="project-links"><a href="https://www.economist.com/interactive/2026/us-midterms/results/summary/" target="_blank" rel="noopener noreferrer">Read project</a></div></article>
-            <article class="selected"><div class="selected-image"><img src="images/illustration.png" alt="Illustration for Loud Discriminations and Quiet Contributions" loading="lazy"></div><p class="project-type">Independent · Physical and participatory design</p><h3>Loud Discriminations &amp; Quiet Contributions</h3><p class="project-copy">A project included for its physical and participatory design practice. A verified public project link is not yet available.</p><span class="unlinked project-links">Project link forthcoming</span></article>
-            <article class="selected"><a class="selected-image" href="https://www.figma.com/proto/06d46631-1afa-49af-b944-adf5d1499037-5387/INSPIRE?node-id=1-2&amp;t=view" target="_blank" rel="noopener noreferrer"><img src="images/inspire.jpg" alt="Inspire educational product prototype" loading="lazy"></a><p class="project-type">Educational product design · Adobe Creative Jam</p><h3>Inspire</h3><p class="project-copy">A tablet-app prototype connecting aspiring designers with mentors, activities and design disciplines; created with Abbey Wang.</p><div class="project-links"><a href="https://www.figma.com/proto/06d46631-1afa-49af-b944-adf5d1499037-5387/INSPIRE?node-id=1-2&amp;t=view" target="_blank" rel="noopener noreferrer">View prototype</a></div></article>
-            <article class="selected"><a class="selected-image" href="https://auto-update-web-1.onrender.com/" target="_blank" rel="noopener noreferrer"><img src="images/NYC Community Boards Scraper.png" alt="NYC Community Boards Scraper interface" loading="lazy"></a><p class="project-type">Independent · Computational tool development</p><h3>NYC Community Boards Scraper</h3><p class="project-copy">A Flask tool that scrapes, parses and centralises 200+ PDF minutes from New York City community boards to support local journalism.</p><div class="project-links"><a href="https://auto-update-web-1.onrender.com/" target="_blank" rel="noopener noreferrer">View tool</a><a href="https://github.com/chilinhhovo/auto_update_web" target="_blank" rel="noopener noreferrer">Source code</a></div></article>
-            <article class="selected"><a class="selected-image" href="https://chilinhhovo.github.io/SFC-work/"><img src="images/web2022.jpg" alt="Scottish Fiscal Commission design system" loading="lazy"></a><p class="project-type">Scottish Fiscal Commission · Design systems</p><h3>Scottish Fiscal Commission Design System</h3><p class="project-copy">A web and infographic system for economic forecasts, fiscal overviews and tax analysis, designed for use across publications and social media.</p><div class="project-links"><a href="https://chilinhhovo.github.io/SFC-work/">View project</a></div></article>
-            <article class="selected"><a class="selected-image" href="https://chilinhhovo.github.io/Mercury/"><img src="images/Mercury's Literary Legacy.png" alt="Mercury's Literary Legacy visualisation" loading="lazy"></a><p class="project-type">Independent · Cultural computation</p><h3>Mercury's Literary Legacy</h3><p class="project-copy">A cultural and computational investigation of planetary naming, crater names and artistic legacy in space.</p><div class="project-links"><a href="https://chilinhhovo.github.io/Mercury/">Read project</a><a href="https://github.com/chilinhhovo/Mercury" target="_blank" rel="noopener noreferrer">Source code</a></div></article>
+            <article class="selected"><a class="selected-image" href="https://www.economist.com/interactive/graphic-detail/2026/09/13/in-search-of-the-least-wrong-map" target="_blank" rel="noopener noreferrer"><img src="../images/in-search-of-the-least-wrong-map.jpg" alt="Map projection graphic" loading="lazy"></a><p class="project-type">The Economist · Cartography</p><h3>In search of the least wrong map</h3><p class="project-copy">An interactive visual explanation of competing map projections and the UN’s search for a fairer way to trace borders.</p><div class="project-links"><a href="https://www.economist.com/interactive/graphic-detail/2026/09/13/in-search-of-the-least-wrong-map" target="_blank" rel="noopener noreferrer">Read project</a></div></article>
+            <article class="selected"><a class="selected-image" href="https://www.economist.com/interactive/2026/us-midterms/results/summary/" target="_blank" rel="noopener noreferrer"><img src="../images/mid-terms.jpg" alt="US Capitol image from US midterms 2026" loading="lazy"></a><p class="project-type">The Economist · Election data</p><h3>US midterms 2026</h3><p class="project-copy">Live results, seat counts and analysis for the 2026 US midterms.</p><div class="project-links"><a href="https://www.economist.com/interactive/2026/us-midterms/results/summary/" target="_blank" rel="noopener noreferrer">Read project</a></div></article>
+            <article class="selected"><a class="selected-image" href="https://drive.google.com/file/d/1Oor3nvABeW7IpG9o7iDynjP5P0s9lPH5/view" target="_blank" rel="noopener noreferrer"><img src="../images/chess.jpg" alt="Chess image for Loud Discriminations and Quiet Contributions" loading="lazy"></a><p class="project-type">Independent · Physical and participatory design</p><h3>Loud Discriminations &amp; Quiet Contributions</h3><p class="project-copy">A project included for its physical and participatory design practice.</p><div class="project-links"><a href="https://drive.google.com/file/d/1Oor3nvABeW7IpG9o7iDynjP5P0s9lPH5/view" target="_blank" rel="noopener noreferrer">View project</a></div></article>
+            <article class="selected"><a class="selected-image" href="https://www.figma.com/proto/06d46631-1afa-49af-b944-adf5d1499037-5387/INSPIRE?node-id=1-2&amp;t=view" target="_blank" rel="noopener noreferrer"><img src="../images/inspire.jpg" alt="Inspire educational product prototype" loading="lazy"></a><p class="project-type">Educational product design · Adobe Creative Jam</p><h3>Inspire</h3><p class="project-copy">A tablet-app prototype connecting aspiring designers with mentors, activities and design disciplines; created with Abbey Wang.</p><div class="project-links"><a href="https://www.figma.com/proto/06d46631-1afa-49af-b944-adf5d1499037-5387/INSPIRE?node-id=1-2&amp;t=view" target="_blank" rel="noopener noreferrer">View prototype</a></div></article>
+            <article class="selected"><a class="selected-image" href="https://chilinhhovo.github.io/SFC-work/"><img src="../images/web2022.jpg" alt="Scottish Fiscal Commission design system" loading="lazy"></a><p class="project-type">Scottish Fiscal Commission · Design systems</p><h3>Scottish Fiscal Commission Design System</h3><p class="project-copy">A web and infographic system for economic forecasts, fiscal overviews and tax analysis, designed for use across publications and social media.</p><div class="project-links"><a href="https://chilinhhovo.github.io/SFC-work/">View project</a></div></article>
+            <article class="selected"><a class="selected-image" href="https://chilinhhovo.github.io/Mercury/"><img src="../images/Mercury's Literary Legacy.png" alt="Mercury's Literary Legacy visualisation" loading="lazy"></a><p class="project-type">Independent · Cultural computation</p><h3>Mercury's Literary Legacy</h3><p class="project-copy">A cultural and computational investigation of planetary naming, crater names and artistic legacy in space.</p><div class="project-links"><a href="https://chilinhhovo.github.io/Mercury/">Read project</a><a href="https://github.com/chilinhhovo/Mercury" target="_blank" rel="noopener noreferrer">Source code</a></div></article>
           </div>
         </section>
 
         <aside class="archive-note">
-          <strong>Archive and full professional portfolio.</strong> Additional editorial, commercial and experimental work—including Archive Cuba and smaller breaking-news graphics—remains available through the <a href="./">full portfolio</a>. Existing project URLs remain unchanged.
+          <strong>Archive and full professional portfolio.</strong> Additional editorial, commercial and experimental work—including Archive Cuba and smaller breaking-news graphics—remains available through the <a href="../index.html">full portfolio</a>. Existing project URLs remain unchanged.
         </aside>
       </main>
 
